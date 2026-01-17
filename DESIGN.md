@@ -3,7 +3,7 @@
 ## Overview
 
 This project implements a **lightweight in-memory relational database (RDBMS)** with a **web interface** and **interactive REPL**.  
-It demonstrates **CRUD operations**, **primary key enforcement**, **inline editing**, and **JOIN functionality** in a professional, Oracle-style table interface.
+It demonstrates **CRUD operations**, **primary key enforcement**, **inline editing**, and **JOIN functionality** in a professional, table interface.
 
 ---
 
