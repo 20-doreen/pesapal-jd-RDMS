@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Users Table</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Users Table</h1>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Data Type</th>
+        <th>Nullable</th>
+        <th>Default</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+      {% for user in users %}
+      <tr class="user-row">
+        <td
+          contenteditable="true"
+          class="editable-id"
+          data-old-id="{{ user['id'] }}"
+        >
+          {{ user['id'] }}
+        </td>
+        <td contenteditable="true" class="editable">{{ user['name'] }}</td>
+        <td>INT / TEXT</td>
+        <td>No</td>
+        <td>None</td>
+        <td>User record</td>
+        <td class="actions">
+          <button class="action-btn update" onclick="updateUser(this)">
+            Update
+          </button>
+          <form method="post" action="/delete" style="display: inline">
+            <input type="hidden" name="id" value="{{ user['id'] }}" />
+            <button class="action-btn delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>Add New User</h2>
+    <form method="post" action="/add">
+      <input name="id" placeholder="ID" required />
+      <input name="name" placeholder="Name" required />
+      <button>Add User</button>
+    </form>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Users JOIN Orders</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h2>Users JOIN Orders</h2>
+    {% if rows %}
+    <table>
+      <tr>
+        {% for key in rows[0].keys() %}
+        <th>{{ key }}</th>
+        {% endfor %}
+      </tr>
+      {% for row in rows %}
+      <tr>
+        {% for val in row.values() %}
+        <td>{{ val }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>No joined rows found.</p>
+    {% endif %}
+    <a href="/">Back to Users</a>
+  </body>
+</html>
